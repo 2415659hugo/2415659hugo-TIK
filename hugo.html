@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Siswa – Hugo Amadeus Heuw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy2: #1b2d42;
+      --gold: #c9a84c;
+      --gold2: #f0d080;
+      --cream: #f7f3ec;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --border: rgba(201,168,76,0.25);
+    }
+ 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+ 
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(201,168,76,0.04) 40px,
+        rgba(201,168,76,0.04) 41px
+      );
+    }
+    .header-inner {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 24px 48px;
+    }
+    .header-school {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    header h1 span { color: var(--gold); }
+    .header-sub {
+      margin-top: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .header-rule {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin: 20px 0 0;
+      border-radius: 2px;
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      background: var(--navy2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    nav a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    nav a:hover, nav a.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+ 
+    /* ── MAIN ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+ 
+    section { margin-bottom: 64px; }
+ 
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 28px;
+      position: relative;
+      padding-bottom: 16px;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 36px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+ 
+    /* ── BIODATA ── */
+    .bio-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      box-shadow: 0 4px 24px rgba(13,27,42,0.06);
+    }
+    .bio-photo-col {
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      gap: 12px;
+    }
+    .bio-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      object-fit: cover;
+      background: var(--navy2);
+    }
+    .avatar-placeholder {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: var(--navy2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .bio-photo-name {
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .bio-photo-class {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .bio-info {
+      padding: 32px 36px;
+    }
+    .bio-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .bio-item label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .bio-item span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+ 
+    /* ── ABOUT ── */
+    .about-text {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 28px 32px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: #374151;
+      font-style: italic;
+      font-weight: 300;
+      box-shadow: 0 2px 12px rgba(13,27,42,0.04);
+    }
+ 
+    /* ── NILAI TABLE ── */
+    .table-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(13,27,42,0.06);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: var(--navy); }
+    thead th {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 20px;
+      text-align: left;
+      font-weight: 500;
+    }
+    tbody tr { border-bottom: 1px solid rgba(201,168,76,0.1); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(201,168,76,0.04); }
+    tbody td { padding: 15px 20px; font-size: 14px; }
+    .td-no { color: var(--muted); font-weight: 500; width: 48px; }
+    .td-materi { font-weight: 500; color: var(--navy); }
+    .td-jenis { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .td-nilai { font-weight: 700; font-size: 15px; }
+    .nilai-hi { color: #059669; }
+    .nilai-med { color: #d97706; }
+    .nilai-lo { color: #dc2626; }
+    tfoot { background: rgba(201,168,76,0.08); border-top: 2px solid var(--gold); }
+    tfoot td { padding: 14px 20px; font-size: 13px; font-weight: 600; color: var(--navy); }
+    tfoot .avg-val { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+ 
+    /* ── PROJECT CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(13,27,42,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(13,27,42,0.12);
+    }
+    .card-top {
+      background: var(--navy);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-top::after {
+      content: attr(data-num);
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .card-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .card-body { padding: 20px 24px; flex: 1; }
+    .card-desc { font-size: 13.5px; color: #4b5563; line-height: 1.7; margin-bottom: 14px; }
+    .card-section-label {
+      font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); font-weight: 600; margin: 12px 0 6px;
+    }
+    .card-features { list-style: none; padding: 0; margin: 0; }
+    .card-features li {
+      font-size: 12.5px; color: #374151; padding: 2px 0 2px 14px;
+      position: relative; line-height: 1.55;
+    }
+    .card-features li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .tech-tag {
+      font-size: 10px; font-weight: 500;
+      background: rgba(13,27,42,0.06); color: var(--navy);
+      border: 1px solid rgba(13,27,42,0.12); border-radius: 4px;
+      padding: 3px 8px;
+    }
+    .card-foot { padding: 16px 24px 20px; border-top: 1px solid rgba(201,168,76,0.12); }
+    .btn-project {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .btn-project:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .btn-project svg { width: 14px; height: 14px; }
+ 
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(13,27,42,0.7);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--cream);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.34,1.3,0.64,1);
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-header {
+      background: var(--navy);
+      padding: 28px 28px 24px;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+    }
+    .modal-header .modal-num {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: #fff;
+    }
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      background: rgba(255,255,255,0.08); border: none; border-radius: 50%;
+      width: 36px; height: 36px; cursor: pointer; color: rgba(255,255,255,0.7);
+      font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.15); color: #fff; }
+    .modal-body { padding: 28px; }
+    .modal-section { margin-bottom: 24px; }
+    .modal-section:last-child { margin-bottom: 0; }
+    .modal-section-title {
+      font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 10px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .modal-section p { font-size: 14px; color: #374151; line-height: 1.8; }
+    .modal-features { list-style: none; padding: 0; margin: 0; }
+    .modal-features li {
+      font-size: 14px; color: #374151; padding: 6px 0 6px 18px;
+      position: relative; border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .modal-features li:last-child { border-bottom: none; }
+    .modal-features li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 1.1rem; font-weight: 700; line-height: 1.5; }
+    .modal-tech { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modal-tech span {
+      font-size: 12px; font-weight: 500;
+      background: var(--navy); color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3); border-radius: 6px;
+      padding: 5px 12px;
+    }
+
+    /* ── STYLES LIVE PREVIEW (KALKULATOR & TOKO) ── */
+    .live-demo-area {
+      background: #111a24;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid var(--gold);
+    }
+
+    /* Kalkulator UI */
+    .calculator-ui {
+      max-width: 260px;
+      margin: 0 auto;
+      background: #17171c;
+      padding: 16px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .calc-screen {
+      width: 100%;
+      height: 60px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      text-align: right;
+      font-size: 2rem;
+      padding: 10px;
+      margin-bottom: 15px;
+      outline: none;
+    }
+    .calc-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .calc-btn {
+      background: #2c2c2c;
+      color: #fff;
+      border: none;
+      padding: 15px 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .calc-btn:hover { background: #444; }
+    .calc-btn.op { background: #ff9f0a; color: #fff; }
+    .calc-btn.op:hover { background: #cc7f08; }
+    .calc-btn.fn { background: #a5a5a5; color: #000; }
+    .calc-btn.fn:hover { background: #8e8e8e; }
+    .calc-btn.zero { grid-column: span 2; border-radius: 30px; padding-left: 20px; justify-content: flex-start; }
+    .calc-btn.gold-eq { background: var(--gold); color: var(--navy); }
+    .calc-btn.gold-eq:hover { background: var(--gold2); }
+
+    /* Toko Online UI */
+    .store-ui {
+      background: #1f2937;
+      border-radius: 12px;
+      color: #fff;
+      overflow: hidden;
+    }
+    .store-nav {
+      background: #111827;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .store-brand { font-family: 'Playfair Display', serif; font-weight: 900; color: var(--gold); }
+    .store-cart-status { display: flex; align-items: center; gap: 10px; }
+    .store-cart-btn { background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 20px; font-size: 13px; }
+    .store-order-btn {
+      background: var(--gold); color: var(--navy); border: none; padding: 6px 14px;
+      border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer; transition: background 0.2s;
+    }
+    .store-order-btn:hover { background: var(--gold2); }
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      padding: 20px;
+    }
+    .product-card {
+      background: #374151;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .p-icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .p-title { font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+    .p-desc { font-size: 11px; color: #9ca3af; margin-bottom: 10px; line-height: 1.4; }
+    .p-price { font-size: 13px; color: var(--gold); font-weight: bold; margin-bottom: 12px; }
+    .p-btn {
+      background: #111827; color: #fff; border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 0; border-radius: 6px; font-size: 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .p-btn:hover { background: var(--gold); color: var(--navy); }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 24px;
+    }
+    footer span { color: var(--gold); }
+ 
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px 22px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 999;
+      pointer-events: none;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+ 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .bio-card { grid-template-columns: 1fr; }
+      .bio-photo-col { padding: 28px 24px; flex-direction: row; gap: 20px; }
+      .bio-photo-name, .bio-photo-class { text-align: left; }
+      .bio-grid { grid-template-columns: 1fr; }
+      .header-inner { padding: 40px 20px 36px; }
+      .about-text { padding: 20px 20px; }
+      thead th:nth-child(3) { display: none; }
+      tbody td:nth-child(3) { display: none; }
+      #toast { bottom: 16px; right: 16px; left: 16px; }
+    }
+  </style>
+</head>
+<body>
+ 
+<header>
+  <div class="header-inner">
+    <div class="header-school">Kolese Kanisius Jakarta · XIA1</div>
+    <h1>Report <span>Siswa</span><br>Semester Genap</h1>
+    <p class="header-sub">Teknologi Informasi dan Komunikasi &nbsp;·&nbsp; Project Website</p>
+    <div class="header-rule"></div>
+  </div>
+</header>
+ 
+<nav>
+  <div class="nav-inner">
+    <a href="#biodata" class="active">Biodata</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#nilai">Nilai</a>
+    <a href="#project">Project</a>
+  </div>
+</nav>
+ 
+<main>
+ 
+  <section id="biodata">
+    <p class="section-label">Identitas Siswa</p>
+    <h2 class="section-title">Biodata</h2>
+    <div class="bio-card">
+      <div class="bio-photo-col">
+        <img src="foto hugo.jpg" alt="Foto Hugo Amadeus Heuw" class="bio-avatar" onerror="this.outerHTML='<div class=\'avatar-placeholder\'>H</div>'" />
+        <div>
+          <div class="bio-photo-name">Hugo Amadeus Heuw</div>
+          <div class="bio-photo-class">XIA1</div>
+        </div>
+      </div>
+      <div class="bio-info">
+        <div class="bio-name">Hugo Amadeus Heuw</div>
+        <div class="bio-grid">
+          <div class="bio-item">
+            <label>Kelas</label>
+            <span>XIA1</span>
+          </div>
+          <div class="bio-item">
+            <label>Sekolah</label>
+            <span>Kolese Kanisius Jakarta</span>
+          </div>
+          <div class="bio-item">
+            <label>Hobi</label>
+            <span>Badminton</span>
+          </div>
+          <div class="bio-item">
+            <label>Cita-cita</label>
+            <span>Kaya</span>
+          </div>
+          <div class="bio-item">
+            <label>Mata Pelajaran</label>
+            <span>TIK</span>
+          </div>
+          <div class="bio-item">
+            <label>Semester</label>
+            <span>2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="tentang">
+    <p class="section-label">Deskripsi</p>
+    <h2 class="section-title">Tentang Saya</h2>
+    <p class="about-text">
+      Saya Hugo Amadeus Heuw, siswa kelas XIA1/12 dari Kolese Kanisius Jakarta.
+      Di luar kegiatan sekolah, saya aktif bermain badminton setiap hari sabtu. 
+      saya belajar kelincahan dan strategi. Dalam pelajaran TIK semester ini, saya
+      mengeksplorasi dunia pemrograman web melalui HTML, CSS, dan JavaScript. Meski
+      awalnya terasa asing, saya mulai menikmati proses membangun halaman dari nol
+      dan melihat hasilnya langsung di browser. Saya percaya kemampuan teknologi
+      adalah bekal penting untuk masa depan, termasuk dalam mewujudkan cita-cita
+      saya menjadi orang yang sukses secara finansial. 
+    </p>
+  </section>
+ 
+  <section id="nilai">
+    <p class="section-label">Akademik</p>
+    <h2 class="section-title">Tabel Nilai</h2>
+    <div class="table-wrap">
+      <table id="tblNilai">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Materi</th>
+            <th>Jenis</th>
+            <th>Nilai</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" style="text-align:right; color:var(--muted); font-size:12px; letter-spacing:1px; text-transform:uppercase;">Rata-rata</td>
+            <td class="avg-val" id="avgVal">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+ 
+  <section id="project">
+    <p class="section-label">Karya</p>
+    <h2 class="section-title">Project Semester</h2>
+    <div class="cards-grid" id="projectCards"></div>
+  </section>
+ 
+</main>
+ 
+<footer>
+  &copy; 2026 &nbsp;<span>Hugo Amadeus Heuw</span> &nbsp;·&nbsp; Kolese Kanisius Jakarta &nbsp;·&nbsp; TIK
+</footer>
+ 
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-num" id="modalNum"></div>
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="interactiveContainer" style="display:none; margin-bottom: 24px;">
+        <div class="modal-section-title">Live Preview App (Silakan Dioperasikan)</div>
+        <div class="live-demo-area" id="liveDemoSlot"></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Deskripsi Project</div>
+        <p id="modalDesc"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Fitur yang Dibuat</div>
+        <ul class="modal-features" id="modalFeatures"></ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Teknologi yang Digunakan</div>
+        <div class="modal-tech" id="modalTech"></div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<div id="toast"></div>
+ 
+<script>
+  // ── Data Nilai ──
+  const nilaiData = [
+    { materi: "Analisis Mini Project", jenis: "Tugas", nilai: 90 },
+    { materi: "Web Biodata",           jenis: "Tugas", nilai: 80 },
+    { materi: "Laporan Mini Project",  jenis: "Tugas", nilai: 90 },
+    { materi: "Praktik 1",            jenis: "Latihan", nilai: 85 },
+    { materi: "Praktik 2",           jenis: "Latihan", nilai: 88 },
+  ];
+ 
+  // ── Render Tabel ──
+  const tbody = document.querySelector('#tblNilai tbody');
+  let total = 0;
+  nilaiData.forEach((d, i) => {
+    total += d.nilai;
+    const cls = d.nilai >= 88 ? 'nilai-hi' : d.nilai >= 75 ? 'nilai-med' : 'nilai-lo';
+    tbody.insertAdjacentHTML('beforeend', `
+      <tr>
+        <td class="td-no">${i + 1}</td>
+        <td class="td-materi">${d.materi}</td>
+        <td class="td-jenis">${d.jenis}</td>
+        <td class="td-nilai ${cls}">${d.nilai}</td>
+      </tr>
+    `);
+  });
+  document.getElementById('avgVal').textContent = (total / nilaiData.length).toFixed(1);
+ 
+  // ── Data Project ──
+  const projects = [
+    {
+      num: "01",
+      icon: "🧑‍💻",
+      title: "Website Biodata Siswa",
+      tag: "Project · TIK",
+      desc: "Halaman website yang menampilkan informasi diri secara digital dengan tampilan yang menarik, terstruktur, dan mudah dibaca di berbagai perangkat.",
+      features: [
+        "Menampilkan foto, nama, dan data diri lengkap",
+        "Layout responsif di HP dan laptop",
+        "Tabel informasi dengan gaya yang konsisten",
+      ],
+      tech: ["HTML5", "CSS3", "Flexbox", "Google Fonts"],
+      hasApp: false
+    },
+    {
+      num: "02",
+      icon: "🔢",
+      title: "Kalkulator",
+      tag: "Project · TIK",
+      desc: "Aplikasi kalkulator berbasis web dengan antarmuka gelap yang elegan, mendukung operasi aritmatika dasar dengan tampilan angka real-time.",
+      features: [
+        "Operasi penjumlahan, pengurangan, perkalian, pembagian, dan persen",
+        "Tombol AC (reset) dan CE (hapus karakter terakhir)",
+        "Layar hasil kalkulasi real-time dengan font besar",
+        "Tombol '=' berwarna emas sebagai aksen utama",
+        "Tema gelap (dark mode) dengan layout grid 4 kolom",
+      ],
+      tech: ["HTML5", "CSS3", "JavaScript", "CSS Grid"],
+      hasApp: true,
+      appType: "calculator"
+    },
+    {
+      num: "03",
+      icon: "🛍️",
+      title: "Mini Project Toko Online",
+      tag: "Project · TIK",
+      desc: "Website toko online dengan tema gelap yang menampilkan produk-produk unggulan seperti Sepatu Sneakers, Tas Ransel, Jam Tangan, dan Headphone. Dilengkapi keranjang belanja interaktif dan fitur checkout pemesanan.",
+      features: [
+        "Section 'Produk Unggulan' dengan 4 kartu produk dalam layout grid 2 kolom",
+        "Setiap kartu berisi ikon produk, nama, deskripsi singkat, harga, dan tombol '+ Keranjang'",
+        "Fitur keranjang belanja dengan penghitung jumlah item real-time",
+        "Tombol aksi 'Pesan Sekarang' untuk memproses pesanan dan memunculkan nota transaksi",
+        "Tema gelap (dark mode) konsisten di seluruh halaman",
+      ],
+      tech: ["HTML5", "CSS3", "JavaScript", "CSS Grid"],
+      hasApp: true,
+      appType: "store"
+    }
+  ];
+ 
+  const grid = document.getElementById('projectCards');
+  projects.forEach((p, idx) => {
+    const featureItems = p.features.map(f => `<li>${f}</li>`).join('');
+    const techItems = p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
+    grid.insertAdjacentHTML('beforeend', `
+      <div class="card">
+        <div class="card-top" data-num="${p.num}">
+          <div class="card-icon">${p.icon}</div>
+          <div class="card-title">${p.title}</div>
+          <div class="card-tag">${p.tag}</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">${p.desc}</p>
+          <div class="card-section-label">Fitur</div>
+          <ul class="card-features">${featureItems}</ul>
+          <div class="card-section-label">Teknologi</div>
+          <div class="tech-tags">${techItems}</div>
+        </div>
+        <div class="card-foot">
+          <button class="btn-project" onclick="openModal(${idx})">
+            Lihat Project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    `);
+  });
+ 
+  // ── Variabel & Logika Pendukung Aplikasi Interaktif ──
+  let cartItems = [];
+  
+  // HTML Templat Aplikasi Kalkulator
+  const calculatorHtml = `
+    <div class="calculator-ui">
+      <input type="text" id="calcDisplay" class="calc-screen" readonly value="0">
+      <div class="calc-buttons">
+        <button class="calc-btn fn" onclick="handleCalc('AC')">AC</button>
+        <button class="calc-btn fn" onclick="handleCalc('CE')">CE</button>
+        <button class="calc-btn op" onclick="handleCalc('%')">%</button>
+        <button class="calc-btn op" onclick="handleCalc('/')">÷</button>
+        
+        <button class="calc-btn" onclick="handleCalc('7')">7</button>
+        <button class="calc-btn" onclick="handleCalc('8')">8</button>
+        <button class="calc-btn" onclick="handleCalc('9')">9</button>
+        <button class="calc-btn op" onclick="handleCalc('*')">×</button>
+        
+        <button class="calc-btn" onclick="handleCalc('4')">4</button>
+        <button class="calc-btn" onclick="handleCalc('5')">5</button>
+        <button class="calc-btn" onclick="handleCalc('6')">6</button>
+        <button class="calc-btn op" onclick="handleCalc('-')">−</button>
+        
+        <button class="calc-btn" onclick="handleCalc('1')">1</button>
+        <button class="calc-btn" onclick="handleCalc('2')">2</button>
+        <button class="calc-btn" onclick="handleCalc('3')">3</button>
+        <button class="calc-btn op" onclick="handleCalc('+')">+</button>
+        
+        <button class="calc-btn zero" onclick="handleCalc('0')">0</button>
+        <button class="calc-btn" onclick="handleCalc('.')">.</button>
+        <button class="calc-btn gold-eq" onclick="handleCalc('=')">=</button>
+      </div>
+    </div>
+  `;
+
+  // HTML Templat Aplikasi Toko Online
+  const storeHtml = `
+    <div class="store-ui">
+      <div class="store-nav">
+        <span class="store-brand">✨ Kanisius DarkStore</span>
+        <div class="store-cart-status">
+          <span class="store-cart-btn">🛒 Keranjang: <b id="cartQty">0</b></span>
+          <button class="store-order-btn" onclick="processOrder()">Pesan Sekarang</button>
+        </div>
+      </div>
+      <div class="store-grid">
+        <div class="product-card">
+          <div class="p-icon">👟</div>
+          <div class="p-title">Sepatu Sneakers</div>
+          <div class="p-desc">Sangat nyaman dipakai untuk kelincahan badminton.</div>
+          <div class="p-price">Rp 450.000</div>
+          <button class="p-btn" onclick="addStoreCart('Sepatu Sneakers', 450000)">+ Keranjang</button>
+        </div>
+        <div class="product-card">
+          <div class="p-icon">🎒</div>
+          <div class="p-title">Tas Ransel</div>
+          <div class="p-desc">Muat laptop dan buku pelajaran sekolah TIK.</div>
+          <div class="p-price">Rp 285.000</div>
+          <button class="p-btn" onclick="addStoreCart('Tas Ransel', 285000)">+ Keranjang</button>
+        </div>
+        <div class="product-card">
+          <div class="p-icon"> ⌚</div>
+          <div class="p-title">Jam Tangan</div>
+          <div class="p-desc">Desain elegan anti telat masuk kelas XIA1.</div>
+          <div class="p-price">Rp 550.000</div>
+          <button class="p-btn" onclick="addStoreCart('Jam Tangan', 550000)">+ Keranjang</button>
+        </div>
+        <div class="product-card">
+          <div class="p-icon">🎧</div>
+          <div class="p-title">Headphone</div>
+          <div class="p-desc">Audio jernih dengerin musik pas lagi ngoding web.</div>
+          <div class="p-price">Rp 820.000</div>
+          <button class="p-btn" onclick="addStoreCart('Headphone', 820000)">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Fungsi Engine Jalannya Kalkulator
+  function handleCalc(val) {
+    const screen = document.getElementById('calcDisplay');
+    if (!screen) return;
+
+    if (val === 'AC') {
+      screen.value = '0';
+    } else if (val === 'CE') {
+      if (screen.value.length > 1 && screen.value !== 'Error') {
+        screen.value = screen.value.slice(0, -1);
+      } else {
+        screen.value = '0';
+      }
+    } else if (val === '=') {
+      try {
+        let expression = screen.value.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+        let result = eval(expression);
+        screen.value = Number(result.toFixed(7)).toString(); // Mencegah floating point berlebih
+      } catch (e) {
+        screen.value = 'Error';
+      }
+    } else {
+      if (screen.value === '0' || screen.value === 'Error') {
+        if (['+', '*', '/', '%'].includes(val)) return; // Mencegah simbol matematika di awal kosong
+        screen.value = val;
+      } else {
+        screen.value += val;
+      }
+    }
+  }
+
+  // Fungsi Engine Jalannya Toko Online
+  function addStoreCart(pName, pPrice) {
+    cartItems.push({ name: pName, price: pPrice });
+    document.getElementById('cartQty').innerText = cartItems.length;
+    showToast(`🛒 ${pName} berhasil masuk keranjang Hugo!`);
+  }
+
+  function processOrder() {
+    if (cartItems.length === 0) {
+      alert("Keranjang kamu masih kosong, pilih produk dulu ya!");
+      return;
+    }
+    
+    let totalBelanja = 0;
+    let nota = "🧾 NOTA PEMESANAN HUGO STORE\n-----------------------------------\n";
+    
+    cartItems.forEach((item, index) => {
+      nota += `${index + 1}. ${item.name} - Rp ${item.price.toLocaleString('id-ID')}\n`;
+      totalBelanja += item.price;
+    });
+    
+    nota += `-----------------------------------\n`;
+    nota += `TOTAL BAYAR: Rp ${totalBelanja.toLocaleString('id-ID')}\n\n`;
+    nota += `Status: Pesanan Sukses Terkirim! Terima kasih sudah memesan.`;
+    
+    alert(nota);
+    
+    // Reset Toko setelah sukses order
+    cartItems = [];
+    document.getElementById('cartQty').innerText = "0";
+  }
+
+  // ── Modal Controller ──
+  function openModal(idx) {
+    const p = projects[idx];
+    document.getElementById('modalNum').textContent = 'Project ' + p.num;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalFeatures').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+    document.getElementById('modalTech').innerHTML = p.tech.map(t => `<span>${t}</span>`).join('');
+    
+    // Inject Live Application secara fungsional berdasarkan tipe project
+    const appContainer = document.getElementById('interactiveContainer');
+    const demoSlot = document.getElementById('liveDemoSlot');
+    
+    if (p.hasApp) {
+      appContainer.style.display = "block";
+      if (p.appType === "calculator") {
+        demoSlot.innerHTML = calculatorHtml;
+      } else if (p.appType === "store") {
+        cartItems = []; // Reset state keranjang tiap buka modal toko
+        demoSlot.innerHTML = storeHtml;
+      }
+    } else {
+      appContainer.style.display = "none";
+      demoSlot.innerHTML = "";
+    }
+
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeModalBtn() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModal(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+ 
+  // ── Nav active on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+ 
+  // ── Toast welcome ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+  window.addEventListener('load', () => {
+    console.log('Report Siswa – Hugo Amadeus Heuw | XIA1 | Kolese Kanisius Jakarta');
+    setTimeout(() => showToast('👋 Selamat datang di Report Siswa Hugo!'), 800);
+  });
+</script>
+</body>
+</html>
